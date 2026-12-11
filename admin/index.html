@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Yıldız Haritası içerik yönetim paneli.">
+  <title>Yönetim · Yıldız Haritası</title>
+  <link rel="icon" href="/assets/gorseller/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Karla:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<!-- ============ GİRİŞ ============ -->
+<main class="login" id="login">
+  <form class="login-card" id="login-form" autocomplete="on">
+    <a class="login-brand" href="/">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+        <path d="M20 5.5 22.6 17.4 34.5 20 22.6 22.6 20 34.5 17.4 22.6 5.5 20 17.4 17.4Z" fill="currentColor"/>
+      </svg>
+      <span>Yıldız Haritası</span>
+    </a>
+
+    <h1>Yönetim paneli</h1>
+    <p class="login-note">Devam etmek için şifreni gir.</p>
+
+    <label class="field">
+      <span>Şifre</span>
+      <input type="password" id="sifre" name="sifre" autocomplete="current-password" required>
+    </label>
+
+    <button class="btn btn-primary" type="submit" id="login-submit">Giriş yap</button>
+    <p class="form-error" id="login-error" role="alert"></p>
+
+    <a class="login-back" href="/">← Siteye dön</a>
+  </form>
+</main>
+
+<!-- ============ PANEL ============ -->
+<div class="panel" id="panel" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+          <path d="M20 5.5 22.6 17.4 34.5 20 22.6 22.6 20 34.5 17.4 22.6 5.5 20 17.4 17.4Z" fill="currentColor"/>
+        </svg>
+        <span>Yönetim</span>
+      </a>
+
+      <nav class="tabs" aria-label="Panel bölümleri">
+        <button type="button" data-tab="dersler" class="is-active">Dersler</button>
+        <button type="button" data-tab="galeri">Galeri</button>
+        <button type="button" data-tab="burclar">Burçlar</button>
+        <button type="button" data-tab="metinler">Metinler</button>
+        <button type="button" data-tab="ayarlar">Ayarlar</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="ghost-link" href="/" target="_blank" rel="noopener">Siteyi gör</a>
+        <button class="btn btn-primary" type="button" id="kaydet">Kaydet</button>
+        <button class="btn btn-quiet" type="button" id="cikis">Çıkış</button>
+      </div>
+    </div>
+    <div class="save-state" id="save-state" role="status"></div>
+  </header>
+
+  <main class="panel-main">
+
+    <!-- DERSLER -->
+    <section class="pane is-active" data-pane="dersler">
+      <div class="pane-head">
+        <div>
+          <h2>Eğitim videoları</h2>
+          <p>Video yükle, YouTube bağlantısı ekle ya da yalnızca kapak ve açıklamayla taslak bırak.</p>
+        </div>
+        <button class="btn btn-line" type="button" id="ders-ekle">+ Yeni ders</button>
+      </div>
+      <div class="list" id="ders-listesi"></div>
+    </section>
+
+    <!-- GALERİ -->
+    <section class="pane" data-pane="galeri">
+      <div class="pane-head">
+        <div>
+          <h2>Galeri</h2>
+          <p>Görsel yükle, alt metnini ve başlığını yaz. Sıra buradaki sıradır.</p>
+        </div>
+        <button class="btn btn-line" type="button" id="gorsel-ekle">+ Görsel ekle</button>
+      </div>
+      <div class="list list-grid" id="galeri-listesi"></div>
+    </section>
+
+    <!-- BURÇLAR -->
+    <section class="pane" data-pane="burclar">
+      <div class="pane-head">
+        <div>
+          <h2>Burçlar</h2>
+          <p>On iki burcun açıklamalarını düzenle. Tarihler “Güneş burcunu bul” aracını da etkiler.</p>
+        </div>
+      </div>
+      <div class="list" id="burc-listesi"></div>
+    </section>
+
+    <!-- METİNLER -->
+    <section class="pane" data-pane="metinler">
+      <div class="pane-head">
+        <div>
+          <h2>Sayfa metinleri</h2>
+          <p>Ana sayfadaki başlıkları ve açıklamaları buradan değiştir. Paragrafları boş satırla ayır.</p>
+        </div>
+      </div>
+      <div class="list" id="metin-listesi"></div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section class="pane" data-pane="ayarlar">
+      <div class="pane-head">
+        <div>
+          <h2>Ayarlar</h2>
+          <p>İletişim bilgileri ve panel şifresi.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>İletişim</h3>
+        <div class="two-col">
+          <label class="field">
+            <span>E-posta</span>
+            <input type="email" id="ayar-eposta" placeholder="merhaba@example.com">
+          </label>
+          <label class="field">
+            <span>Instagram</span>
+            <input type="url" id="ayar-instagram" placeholder="https://instagram.com/...">
+          </label>
+          <label class="field">
+            <span>YouTube</span>
+            <input type="url" id="ayar-youtube" placeholder="https://youtube.com/...">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Şifre değiştir</h3>
+        <form id="sifre-form" class="two-col" autocomplete="off">
+          <label class="field">
+            <span>Mevcut şifre</span>
+            <input type="password" id="sifre-mevcut" autocomplete="current-password" required>
+          </label>
+          <label class="field">
+            <span>Yeni şifre</span>
+            <input type="password" id="sifre-yeni" minlength="6" autocomplete="new-password" required>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Şifreyi güncelle</button>
+            <p class="form-note" id="sifre-not"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>

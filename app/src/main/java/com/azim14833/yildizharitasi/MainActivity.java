@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
         }
 
         /* Sayfa hiç yanıt vermezse açılış ekranı sonsuza kadar kalmasın */
-        new Handler(Looper.getMainLooper()).postDelayed(() -> acilisiKaldir(0), 9000);
+        new Handler(Looper.getMainLooper()).postDelayed(() -> acilisiKaldir(0), 4000);
     }
 
     @Override
@@ -147,6 +147,13 @@ public class MainActivity extends Activity {
             public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) {
                 cubuk.setVisibility(View.VISIBLE);
                 cubuk.setProgress(8);
+            }
+
+            @Override
+            public void onPageCommitVisible(WebView v, String url) {
+                /* Sayfa ekrana çizildi: yazı tiplerini beklemeden açılış ekranını kaldır */
+                long gecen = System.currentTimeMillis() - baslangic;
+                acilisiKaldir(Math.max(0, 700 - gecen));
             }
 
             @Override

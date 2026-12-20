@@ -124,6 +124,12 @@ anahtar sayfasından sil; panel anında erişimini kaybeder.
 GitHub kipinde sınırlar: görsel 20 MB, video 95 MB. Uzun videoları YouTube'a
 yükleyip bağlantısını eklemek daha iyi.
 
+## Android uygulaması
+
+APK'nın kaynağı deponun `android` dalındadır. O dala her gönderimde GitHub Actions APK'yı derler
+ve `apk` dalına yazar. İndirme bağlantısı (sitenin alt kısmında da var):
+https://github.com/azim14833/YildizHaritasi/raw/apk/YildizHaritasi.apk
+
 ## Sunucusuz açmak
 
 `index.html` dosyasına çift tıklarsan site `js/content.js` içindeki içerikle açılır.

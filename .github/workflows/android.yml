@@ -1,0 +1,106 @@
+name: Android APK
+
+on:
+  push:
+    branches: [android]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Uygulama kodunu al
+        uses: actions/checkout@v4
+
+      - name: Sitenin güncel hâlini al (çevrimdışı kopya için)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site-src
+
+      - name: Siteyi uygulamaya göm
+        run: |
+          mkdir -p app/src/main/assets/site
+          rsync -a \
+            --exclude '.git' --exclude '.github' --exclude 'admin' --exclude 'data' \
+            --exclude 'server.js' --exclude 'baslat.bat' --exclude 'README.md' \
+            --exclude '.gitignore' --exclude '.nojekyll' --exclude 'assets/video' \
+            site-src/ app/src/main/assets/site/
+          rm -rf site-src
+          du -sh app/src/main/assets/site
+
+      - name: İmza anahtarını önbellekten al
+        id: anahtar
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: yildiz-haritasi-imza-v1
+
+      - name: Önbellekte anahtar yoksa üret
+        if: steps.anahtar.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.android
+          keytool -genkeypair -keystore ~/.android/debug.keystore -alias androiddebugkey \
+            -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10950 \
+            -dname "CN=Yildiz Haritasi, O=azim14833, C=TR"
+
+      - name: Kalıcı anahtar (gizli ayar varsa)
+        env:
+          YH_KEYSTORE_B64: ${{ secrets.YH_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$YH_KEYSTORE_B64" ]; then
+            echo "$YH_KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/yh.jks
+            echo "YH_KEYSTORE_FILE=$RUNNER_TEMP/yh.jks" >> $GITHUB_ENV
+            echo "Kalıcı anahtar kullanılacak."
+          else
+            echo "Gizli ayar yok; derleme sunucusunun önbellekteki anahtarı kullanılacak."
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: APK derle
+        env:
+          YH_STORE_PASS: ${{ secrets.YH_STORE_PASS }}
+          YH_KEY_PASS: ${{ secrets.YH_KEY_PASS }}
+          YH_KEY_ALIAS: ${{ secrets.YH_KEY_ALIAS }}
+        run: gradle --no-daemon --stacktrace assembleRelease
+
+      - name: İmzayı ve paketi doğrula
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --verbose $APK | head -6
+          $BT/aapt2 dump badging $APK | head -4 || true
+          ls -la $APK
+
+      - name: APK'yı apk dalına yaz
+        run: |
+          mkdir -p /tmp/out
+          cp app/build/outputs/apk/release/app-release.apk /tmp/out/YildizHaritasi.apk
+          echo "Sürüm 1.0.${GITHUB_RUN_NUMBER} · $(date -u +'%Y-%m-%d %H:%M UTC') · ${GITHUB_SHA::7}" > /tmp/out/SURUM.txt
+          cd /tmp/out
+          git init -q -b apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "APK 1.0.${GITHUB_RUN_NUMBER}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YildizHaritasi-apk
+          path: /tmp/out/YildizHaritasi.apk

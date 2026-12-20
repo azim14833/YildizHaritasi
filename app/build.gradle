@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace 'com.azim14833.yildizharitasi'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.azim14833.yildizharitasi'
+        minSdk 24
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0." + runNo
+    }
+
+    signingConfigs {
+        /* Kalıcı anahtar yalnızca GitHub gizli ayarlarından gelir; depoda anahtar yok. */
+        release {
+            def ks = System.getenv('YH_KEYSTORE_FILE')
+            if (ks != null && new File(ks).exists()) {
+                storeFile new File(ks)
+                storePassword System.getenv('YH_STORE_PASS')
+                keyAlias System.getenv('YH_KEY_ALIAS') ?: 'yildiz'
+                keyPassword System.getenv('YH_KEY_PASS') ?: System.getenv('YH_STORE_PASS')
+            } else {
+                /* Derleme sunucusunun önbellekte tuttuğu kendi anahtarı */
+                storeFile new File(System.getProperty('user.home'), '.android/debug.keystore')
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

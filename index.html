@@ -13,7 +13,8 @@
   <meta property="og:site_name" content="Yıldız Haritası">
   <meta property="og:title" content="Yıldız Haritası — Astroloji Dersleri">
   <meta property="og:description" content="Sembolleri çöz, kendi haritanı oku. Video dersler, burç rehberi ve gökyüzü galerisi.">
-  <meta property="og:image" content="assets/gorseller/paylasim.png">
+  <meta property="og:url" content="https://azim14833.github.io/YildizHaritasi/">
+  <meta property="og:image" content="https://azim14833.github.io/YildizHaritasi/assets/gorseller/paylasim.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Koyu mavi zemin üzerinde örnek doğum haritası ve “Kendi gökyüzünü okumaya başla” başlığı">
@@ -21,7 +22,7 @@
 
   <link rel="icon" href="assets/gorseller/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/gorseller/paylasim.png">
-  <link rel="canonical" href="https://example.com/">
+  <link rel="canonical" href="https://azim14833.github.io/YildizHaritasi/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Karla:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
@@ -38,7 +39,8 @@
         "description": "Doğum haritası okumayı öğreten video dersler, burç rehberi ve gökyüzü galerisi.",
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://example.com/?ders={search_term_string}",
+          "url": "https://azim14833.github.io/YildizHaritasi/",
+          "target": "https://azim14833.github.io/YildizHaritasi/?ders={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       },
@@ -114,6 +116,7 @@
       <nav class="main-nav" id="ana-menu" aria-label="Ana menü">
         <a href="#videolar">Dersler</a>
         <a href="#burclar">Burçlar</a>
+        <a href="#hesapla">Hesapla</a>
         <a href="#galeri">Galeri</a>
         <a href="#hakkinda">Hakkında</a>
         <a href="#sorular">Sorular</a>
@@ -268,6 +271,108 @@
       </div>
     </section>
 
+    <!-- ================= HESAPLA ================= -->
+    <section class="section section-calc" id="hesapla">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-note">Hesapla</p>
+            <h2>Gökyüzünü<br>kendin hesapla.</h2>
+          </div>
+          <p class="section-intro">Doğum haritanı çıkar, bugünün gökyüzüne bak, retro dönemlerini ve gezegen dönüşlerini öğren. Hesaplar tarayıcında yapılır; girdiğin bilgiler hiçbir yere gönderilmez.</p>
+        </div>
+
+        <div class="filters calc-tabs" role="tablist" aria-label="Hesaplama araçları">
+          <button type="button" role="tab" id="ct-harita" aria-controls="cp-harita" aria-selected="true" aria-pressed="true" data-calc="harita">Doğum haritası</button>
+          <button type="button" role="tab" id="ct-gokyuzu" aria-controls="cp-gokyuzu" aria-selected="false" aria-pressed="false" data-calc="gokyuzu">Gökyüzü &amp; Ay evresi</button>
+          <button type="button" role="tab" id="ct-retro" aria-controls="cp-retro" aria-selected="false" aria-pressed="false" data-calc="retro">Retro takvimi</button>
+          <button type="button" role="tab" id="ct-donus" aria-controls="cp-donus" aria-selected="false" aria-pressed="false" data-calc="donus">Gezegen dönüşleri</button>
+        </div>
+
+        <!-- DOĞUM HARİTASI -->
+        <div class="calc-pane is-active" id="cp-harita" role="tabpanel" aria-labelledby="ct-harita">
+          <form class="calc-form" id="harita-form" novalidate>
+            <div class="calc-field">
+              <label for="h-ad">Ad <small>(isteğe bağlı)</small></label>
+              <input type="text" id="h-ad" maxlength="40" autocomplete="given-name" placeholder="Harita kimin?">
+            </div>
+            <div class="calc-field">
+              <label for="h-tarih">Doğum tarihi</label>
+              <input type="date" id="h-tarih" min="1900-01-01" max="2099-12-31" required>
+            </div>
+            <div class="calc-field">
+              <label for="h-saat">Doğum saati</label>
+              <input type="time" id="h-saat" value="12:00">
+              <label class="calc-check"><input type="checkbox" id="h-saatsiz"> Saatimi bilmiyorum</label>
+            </div>
+            <div class="calc-field calc-field-wide">
+              <label for="h-yer">Doğum yeri</label>
+              <select id="h-yer"></select>
+            </div>
+            <div class="calc-coords" id="h-koordinat" hidden>
+              <div class="calc-field">
+                <label for="h-enlem">Enlem <small>(kuzey +)</small></label>
+                <input type="number" id="h-enlem" step="0.0001" min="-89" max="89" placeholder="41.0082">
+              </div>
+              <div class="calc-field">
+                <label for="h-boylam">Boylam <small>(doğu +)</small></label>
+                <input type="number" id="h-boylam" step="0.0001" min="-180" max="180" placeholder="28.9784">
+              </div>
+              <div class="calc-field">
+                <label for="h-utc">Saat dilimi <small>(UTC farkı)</small></label>
+                <select id="h-utc"></select>
+              </div>
+            </div>
+            <div class="calc-actions">
+              <button class="btn btn-primary" type="submit">Haritamı çıkar</button>
+              <p class="calc-error" id="harita-hata" role="alert"></p>
+            </div>
+          </form>
+          <div class="calc-result" id="harita-sonuc" aria-live="polite"></div>
+        </div>
+
+        <!-- GÖKYÜZÜ -->
+        <div class="calc-pane" id="cp-gokyuzu" role="tabpanel" aria-labelledby="ct-gokyuzu" hidden>
+          <form class="calc-form calc-form-inline" id="gok-form" novalidate>
+            <div class="calc-field">
+              <label for="g-tarih">Tarih</label>
+              <input type="date" id="g-tarih" min="1900-01-01" max="2099-12-31">
+            </div>
+            <div class="calc-field">
+              <label for="g-saat">Saat</label>
+              <input type="time" id="g-saat">
+            </div>
+            <div class="calc-actions">
+              <button class="btn btn-primary" type="submit">Göster</button>
+              <button class="link-quiet" type="button" id="g-simdi">Şu an</button>
+            </div>
+          </form>
+          <div class="calc-result" id="gok-sonuc" aria-live="polite"></div>
+        </div>
+
+        <!-- RETRO -->
+        <div class="calc-pane" id="cp-retro" role="tabpanel" aria-labelledby="ct-retro" hidden>
+          <form class="calc-form calc-form-inline" id="retro-form" novalidate>
+            <div class="calc-field">
+              <label for="r-yil">Yıl</label>
+              <input type="number" id="r-yil" min="1900" max="2099" step="1">
+            </div>
+            <div class="calc-actions">
+              <button class="btn btn-primary" type="submit">Takvimi göster</button>
+            </div>
+          </form>
+          <div class="calc-result" id="retro-sonuc" aria-live="polite"></div>
+        </div>
+
+        <!-- DÖNÜŞLER -->
+        <div class="calc-pane" id="cp-donus" role="tabpanel" aria-labelledby="ct-donus" hidden>
+          <div class="calc-result" id="donus-sonuc" aria-live="polite"></div>
+        </div>
+
+        <p class="section-foot">Konumlar tropikal zodyağa göre, evler Placidus sistemiyle hesaplanır. Doğruluk birkaç yay dakikasıdır; burç sınırındaki (29°–0°) yerleşimlerde doğum saatinin dakikası bile fark yaratabilir.</p>
+      </div>
+    </section>
+
     <!-- ================= GALERİ ================= -->
     <section class="section section-gallery" id="galeri">
       <div class="container">
@@ -412,7 +517,7 @@
         <span>© <span id="yil">2026</span> Yıldız Haritası</span>
       </div>
       <p class="footer-note">Astroloji bir keşif dilidir; tıbbi, hukuki veya finansal tavsiye değildir.</p>
-      <a class="footer-admin" href="/admin/">Yönetim</a>
+      <a class="footer-admin" href="admin/" rel="nofollow">Yönetim</a>
     </div>
   </footer>
 
@@ -502,5 +607,7 @@
 
   <script src="js/content.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/astro.js"></script>
+  <script src="js/hesap.js"></script>
 </body>
 </html>

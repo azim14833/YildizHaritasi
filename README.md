@@ -31,10 +31,9 @@ Sunucu açık kaldığı sürece site çalışır. Pencereyi kapatırsan site de
 ## Giriş bilgileri
 
 - Panel adresi: `http://localhost:4173/admin/`
-- Şifre: **`yildiz2026`**
+- Şifre: **`329961`**
 
-Şifresi `data/ilk-sifre.txt` dosyasında da yazılı. Girdikten sonra panelin
-**Ayarlar** sekmesinden şifreni değiştir ve `data/ilk-sifre.txt` dosyasını sil.
+Şifreyi panelin **Ayarlar** sekmesinden değiştirebilirsin.
 
 Şifreyi komut satırından sıfırlamak istersen (sunucu kapalıyken):
 
@@ -89,7 +88,7 @@ yildiz-haritasi/
 │  ├─ style.css          Sitenin tasarımı
 │  └─ admin.css          Panelin tasarımı
 ├─ js/
-│  ├─ content.js         Sunucusuz açılış için yedek içerik
+│  ├─ content.js         Site içeriği (panel otomatik yazar)
 │  └─ main.js            Oynatıcı, galeri, burç aracı, etkileşimler
 ├─ data/
 │  ├─ content.json       Asıl içerik (panel buraya yazar)
@@ -100,30 +99,45 @@ yildiz-haritasi/
    └─ uploads/           Panelden yüklenen dosyalar
 ```
 
+## GitHub Pages'te panel (sunucusuz)
+
+Site GitHub Pages'te de tam çalışır, yönetim paneli dahil:
+`https://azim14833.github.io/YildizHaritasi/admin/`
+
+Panel orada Node sunucusu yerine **GitHub API** ile çalışır; kaydettiğin her şey
+depoya tek bir commit olarak gider ve GitHub Pages siteyi 1–2 dakikada yeniler.
+
+**Her cihazda bir kez yapılacak kurulum**
+
+1. https://github.com/settings/personal-access-tokens/new adresinde yeni anahtar oluştur:
+   - Repository access → *Only select repositories* → `YildizHaritasi`
+   - Permissions → **Contents: Read and write** (isteğe bağlı: **Actions: Read-only**,
+     panel yayın durumunu gösterir)
+2. Paneli aç, `github_pat_…` anahtarını yapıştır ve panel şifresi olarak **`329961`** yaz.
+3. Anahtar o cihazda bu şifreyle şifrelenip (AES-GCM) saklanır. Sonraki girişlerde
+   yalnızca şifreni yazarsın.
+
+Şifreni unutursan girişteki “Şifremi unuttum / başka anahtarla bağlan” bağlantısıyla
+anahtarı yeniden yapıştırırsın. Anahtarı kaybettiğinden şüphelenirsen GitHub'daki
+anahtar sayfasından sil; panel anında erişimini kaybeder.
+
+GitHub kipinde sınırlar: görsel 20 MB, video 95 MB. Uzun videoları YouTube'a
+yükleyip bağlantısını eklemek daha iyi.
+
 ## Sunucusuz açmak
 
-`index.html` dosyasına çift tıklarsan site yine açılır ama `js/content.js`
-içindeki yedek içerik görünür; panelden yaptığın değişiklikler görünmez.
-Giriş ve yükleme çalışmaz. Normal kullanım için `baslat.bat` ile başlat.
+`index.html` dosyasına çift tıklarsan site `js/content.js` içindeki içerikle açılır.
+Yerel sunucuda kaydettiğin her değişiklik bu dosyaya da yazılır; yani klasörü
+olduğu gibi GitHub'a yüklersen site panelde yaptığın hâliyle görünür.
 
 ## Yayına alma
 
-Panelin çalışması için Node.js'in çalıştığı bir yere ihtiyacın var. Ücretsiz
-statik servisler (Netlify Drop, GitHub Pages) yalnızca dosyaları sunar; panel
-orada çalışmaz.
+- **GitHub Pages:** klasörü depoya yükle (yukarıdaki bölüm). Panel GitHub kipinde çalışır.
+- **Kendi bilgisayarın / VPS / Render / Railway:** `node server.js`. İnternete açacaksan
+  HTTPS kullan.
 
-Seçenekler:
-
-- **Kendi bilgisayarın / VPS:** `node server.js` ile çalıştır. İnternete açacaksan
-  bir ters vekil (nginx, Caddy) arkasına al ve HTTPS kullan.
-- **Render / Railway / Fly.io:** Depoyu bağla, başlatma komutu `node server.js`
-  olsun. `PORT` değişkenini servis kendi verir.
-- **Netlify / Vercel:** Paneli kullanmak istiyorsan sunucu kısmını oraya taşımak
-  gerekir (serverless fonksiyonlar). Bu hâliyle statik yayında sadece görüntüleme
-  çalışır.
-
-Yayına alırken `data/` klasörünü herkese açık bir yere koyma. Panel şifresi ve
-içerik orada durur; sunucu bu klasörü dışarıya kapatır ama yine de dikkatli ol.
+**`data/auth.json` dosyasını asla depoya yükleme.** `.gitignore` bunu engeller ama
+GitHub sitesinden sürükle-bırakla yüklemede `.gitignore` çalışmaz; yüklediysen depodan sil.
 
 ## Yedekleme
 

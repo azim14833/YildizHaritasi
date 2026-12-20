@@ -256,8 +256,27 @@ function icerikOku() {
 
 function icerikYaz(veri) {
   const gecici = ICERIK_DOSYA + ".tmp";
-  fs.writeFileSync(gecici, JSON.stringify(veri, null, 2), "utf8");
+  fs.writeFileSync(gecici, JSON.stringify(veri, null, 2) + "\n", "utf8");
   fs.renameSync(gecici, ICERIK_DOSYA);
+
+  /* GitHub Pages gibi sunucusuz yayınlar js/content.js dosyasını okur;
+     onu da güncel tut ki depoya yüklenen site panelde yapılanı göstersin. */
+  const jsDosya = path.join(KOK, "js", "content.js");
+  const jsGecici = jsDosya + ".tmp";
+  const govde =
+    "/* ============================================================\n" +
+    "   SİTE İÇERİĞİ\n" +
+    "   ------------------------------------------------------------\n" +
+    "   Bu dosya yönetim panelinden otomatik yazılır; elle düzenlemen\n" +
+    "   gerekmez. Aynı içerik data/content.json dosyasında da durur.\n" +
+    "   ============================================================ */\n\n" +
+    "window.ICERIK = " + JSON.stringify(veri, null, 2) + ";\n";
+  try {
+    fs.writeFileSync(jsGecici, govde, "utf8");
+    fs.renameSync(jsGecici, jsDosya);
+  } catch (hata) {
+    console.warn("  js/content.js güncellenemedi:", hata.message);
+  }
 }
 
 function govdeOku(istek, sinir) {

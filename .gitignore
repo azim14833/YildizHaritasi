@@ -1,0 +1,12 @@
+# Kişisel veriler — yayına yüklemeyin
+data/auth.json
+data/ilk-sifre.txt
+data/content.json.tmp
+js/content.js.tmp
+
+# Panelden yüklenen dosyalar (istersen bunu da dışarıda tutabilirsin)
+# assets/uploads/
+
+node_modules/
+.DS_Store
+Thumbs.db

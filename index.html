@@ -2,10 +2,16 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Yıldız Haritası — Astroloji Dersleri</title>
   <meta name="description" content="Doğum haritasını okumayı adım adım öğren. Video dersler, on iki burç rehberi, güneş burcunu bulma aracı ve gökyüzüne dair görseller.">
-  <meta name="theme-color" content="#0A1024">
+  <meta name="theme-color" content="#070B1A">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yıldız Haritası">
+  <meta name="application-name" content="Yıldız Haritası">
   <meta name="author" content="Yıldız Haritası">
 
   <meta property="og:type" content="website">
@@ -20,8 +26,10 @@
   <meta property="og:image:alt" content="Koyu mavi zemin üzerinde örnek doğum haritası ve “Kendi gökyüzünü okumaya başla” başlığı">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/gorseller/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/gorseller/paylasim.png">
+  <link rel="icon" href="assets/app/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/app/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="canonical" href="https://azim14833.github.io/YildizHaritasi/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,6 +129,10 @@
         <a href="#hakkinda">Hakkında</a>
         <a href="#sorular">Sorular</a>
         <a href="#iletisim">İletişim</a>
+        <button class="nav-install" type="button" id="uygulama-yukle" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Uygulamayı yükle
+        </button>
       </nav>
     </div>
   </header>
@@ -560,7 +572,7 @@
         <button class="lightbox-nav prev" type="button" id="lightbox-prev" aria-label="Önceki görsel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </button>
-        <img id="lightbox-image" src="" alt="">
+        <img id="lightbox-image" alt="">
         <button class="lightbox-nav next" type="button" id="lightbox-next" aria-label="Sonraki görsel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         </button>
@@ -609,5 +621,6 @@
   <script src="js/main.js"></script>
   <script src="js/astro.js"></script>
   <script src="js/hesap.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

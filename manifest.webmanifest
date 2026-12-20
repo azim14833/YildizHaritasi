@@ -1,0 +1,27 @@
+{
+  "name": "Yıldız Haritası — Astroloji Dersleri",
+  "short_name": "Yıldız Haritası",
+  "description": "Doğum haritanı çıkar, gökyüzünü takip et, astroloji derslerini izle.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./?kaynak=uygulama",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#070B1A",
+  "theme_color": "#070B1A",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/app/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Doğum haritası", "short_name": "Harita", "url": "./?kaynak=kisayol#hesapla", "icons": [{ "src": "assets/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Dersler", "url": "./?kaynak=kisayol#videolar", "icons": [{ "src": "assets/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

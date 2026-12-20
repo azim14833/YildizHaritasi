@@ -2083,7 +2083,10 @@
      ------------------------------------------------------------ */
 
   function kipBul() {
-    if (location.protocol === "file:") return Promise.resolve({ kip: "github" });
+    if (location.protocol === "file:" || /\.github\.io$/i.test(location.hostname)) {
+      /* GitHub Pages'te yerel sunucu olamaz; boşuna sorgu yapma. */
+      return Promise.resolve({ kip: "github" });
+    }
 
     var zamanAsimi = new Promise(function (coz) {
       window.setTimeout(function () {

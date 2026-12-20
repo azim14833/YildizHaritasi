@@ -1205,7 +1205,12 @@
   }
 
   if (menuToggle && mainNav) {
+    var sonDokunus = 0;
     menuToggle.addEventListener("click", function () {
+      /* Bazı cihazlarda tek dokunuş iki tıklama üretir; menü açılıp hemen kapanmasın */
+      var simdi = Date.now();
+      if (simdi - sonDokunus < 400) return;
+      sonDokunus = simdi;
       var isOpen = menuToggle.getAttribute("aria-expanded") === "true";
       menuToggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
       menuToggle.setAttribute("aria-label", isOpen ? "Menüyü aç" : "Menüyü kapat");

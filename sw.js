@@ -3,7 +3,7 @@
    Görsel/stil/betik: önbellekten hızlı aç, arkada tazele.
    Yönetim paneli ve GitHub API'si hiç önbelleğe alınmaz. */
 
-var SURUM = "yh-v3";
+var SURUM = "yh-v4";
 var TEMEL = [
   "./",
   "index.html",
